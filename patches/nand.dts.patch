@@ -1,0 +1,36 @@
+diff --git a/arch/arm/dts/sun7i-a20-cubietruck.dts b/arch/arm/dts/sun7i-a20-cubietruck.dts
+index 805ebd52592..e13057727ed 100644
+--- a/arch/arm/dts/sun7i-a20-cubietruck.dts
++++ b/arch/arm/dts/sun7i-a20-cubietruck.dts
+@@ -344,3 +344,31 @@
+ 	status = "okay";
+ };
+ 
++
++&pio {
++	nand_pins: nand-pins {
++		pins = "PC0", "PC1", "PC2", "PC3", "PC5",
++		"PC6", /* RB0 */
++		"PC8", "PC9", "PC10", "PC11",
++		"PC12", "PC13", "PC14", "PC15", "PC16";
++		function = "nand0";
++		drive-strength = <20>;
++		bias-pull-up;
++	};
++};
++
++&nfc {
++	status = "okay";
++	pinctrl-names = "default";
++	pinctrl-0 = <&nand_pins>;
++
++	nand@0 {
++		reg = <0>;
++		allwinner,rb = <0>;
++		nand-ecc-mode = "hw";
++		nand-on-flash-bbt;
++		nand-ecc-strength = <40>;
++		nand-ecc-step-size = <1024>;
++		nand-oob-size = <0x2e8>;
++	};
++};

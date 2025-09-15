@@ -1,0 +1,8 @@
+sd-loader:Prepare a bootable sd card and write u-boot on it
+sd-loader.sh:../../w*/*/u*/sd-loader.bin
+sd:Write u-boot to an sd card
+sd.sh:../../w*/*/u*/sd.bin
+nand:Copy the u-boot files to the bootable sd card
+nand.sh:../../w*/*/u*/nand_u.bin
+nand.sh:../../w*/*/u*/nand_s.bin
+nand.sh:../../w*/*/s*/nand-flasher

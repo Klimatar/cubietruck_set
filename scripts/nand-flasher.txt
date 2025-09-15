@@ -1,0 +1,18 @@
+echo "START FLASHING"
+nand erase 0 0xa00000
+setenv a 0x42000000
+setenv b 0x43000000
+fatload mmc 0:2 ${a} nand_s.bin
+fatload mmc 0:2 ${b} nand_u.bin
+nand write.raw.noverify ${a} 0 3
+nand write ${b} 0x800000 0x100000
+echo "FLASHING DONE"
+echo ""
+echo ""
+echo ""
+echo ""
+echo "REMOVE SD CARD IN 2 SECONDS"
+sleep 2
+reset
+
+#mkimage -T script -C none -n "Flashing Script" -d nand-flasher.txt nand-flasher
